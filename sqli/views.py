@@ -2,7 +2,7 @@ import logging
 from datetime import datetime
 from itertools import groupby
 
-from aiohttp.web import Request, HTTPFound
+from aiohttp.web import Request, HTTPFound, Application
 from aiohttp.web_exceptions import HTTPNotFound, HTTPForbidden
 from aiohttp_jinja2 import template
 from aiohttp_session import get_session
@@ -49,6 +49,7 @@ async def index(request: Request):
 
 
 @template('students.jinja2')
+@authorize(ensure_admin=True)
 async def students(request: Request):
     app: Application = request.app
     if request.method == 'POST':
@@ -61,6 +62,7 @@ async def students(request: Request):
 
 
 @template('student.jinja2')
+@authorize()
 async def student(request: Request):
     app: Application = request.app
     student_id = int(request.match_info['id'])
@@ -81,6 +83,7 @@ async def student(request: Request):
 
 
 @template('courses.jinja2')
+@authorize()
 async def courses(request: Request):
     app: Application = request.app
     if request.method == 'POST':
@@ -94,6 +97,7 @@ async def courses(request: Request):
 
 
 @template('course.jinja2')
+@authorize()
 async def course(request: Request):
     app: Application = request.app
     course_id = int(request.match_info['id'])
@@ -109,6 +113,7 @@ async def course(request: Request):
 
 
 @template('review.jinja2')
+@authorize()
 async def review(request: Request):
     app: Application = request.app
     course_id = int(request.match_info['course_id'])
@@ -132,6 +137,7 @@ async def review(request: Request):
 
 
 @template('evaluate.jinja2')
+@authorize()
 async def evaluate(request: Request):
     app: Application = request.app
     student_id = int(request.match_info['student_id'])
