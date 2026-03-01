@@ -17,5 +17,6 @@ CONFIG_SCHEMA = T.Dict({
     T.Key('app'): T.Dict({
         'host': T.String(),
         'port': T.Int(),
+        T.Key('debug', default=False): T.Bool(),
     }),
 })
