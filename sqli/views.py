@@ -84,13 +84,19 @@ async def student(request: Request):
 async def courses(request: Request):
     app: Application = request.app
     if request.method == 'POST':
+        auth_user = await get_auth_user(request)
+        if not auth_user:
+            raise HTTPForbidden()
+        if not auth_user.is_admin:
+            raise HTTPForbidden()
         data = await request.post()
         async with app['db'].acquire() as conn:
             await Course.create(conn, data['title'],
                                 data['description'])
     async with app['db'].acquire() as conn:
         courses = await Course.get_many(conn)
-    return {'courses': courses}
+    auth_user = await get_auth_user(request)
+    return {'courses': courses, 'auth_user': auth_user}
 
 
 @template('course.jinja2')
